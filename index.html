@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پلتفرم طلای ایرانی - خرید، فروش و مبادله طلا</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/font-face.css" rel="stylesheet">
+    
+    <style>
+        * {
+            font-family: 'Vazir', 'IRANSans', sans-serif;
+        }
+        
+        body {
+            direction: rtl;
+            text-align: right;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+        
+        .navbar {
+            background: linear-gradient(90deg, #000000 0%, #333333 100%);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            color: #FFD700 !important;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        
+        .navbar-nav .nav-link {
+            color: #FFFFFF !important;
+            font-weight: 500;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+        }
+        
+        .navbar-nav .nav-link:hover {
+            color: #FFD700 !important;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 50%, #FF8C00 100%);
+            color: #000000;
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="40" r="1.5" fill="rgba(255,255,255,0.1)"/><circle cx="40" cy="80" r="1" fill="rgba(255,255,255,0.1)"/></svg>');
+            animation: float 20s infinite linear;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .btn-gold {
+            background: linear-gradient(45deg, #000000, #333333);
+            color: #FFD700;
+            border: 2px solid #FFD700;
+            padding: 12px 30px;
+            font-weight: bold;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-gold:hover {
+            background: #FFD700;
+            color: #000000;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+        }
+        
+        .price-section {
+            background: #FFFFFF;
+            padding: 80px 0;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .price-card {
+            background: linear-gradient(135deg, #FFFFFF 0%, #f8f9fa 100%);
+            border: 2px solid #FFD700;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-bottom: 30px;
+        }
+        
+        .price-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.2);
+        }
+        
+        .price-icon {
+            font-size: 3rem;
+            color: #FFD700;
+            margin-bottom: 20px;
+        }
+        
+        .price-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #000000;
+            margin-bottom: 15px;
+        }
+        
+        .price-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #FFD700;
+            margin-bottom: 10px;
+        }
+        
+        .price-unit {
+            color: #666666;
+            font-size: 0.9rem;
+        }
+        
+        .price-change {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        
+        .price-up {
+            color: #28a745;
+        }
+        
+        .price-down {
+            color: #dc3545;
+        }
+        
+        .features-section {
+            background: linear-gradient(135deg, #000000 0%, #333333 100%);
+            color: #FFFFFF;
+            padding: 80px 0;
+        }
+        
+        .feature-card {
+            text-align: center;
+            padding: 40px 20px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease;
+            margin-bottom: 30px;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            color: #FFD700;
+            margin-bottom: 20px;
+        }
+        
+        .feature-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .footer {
+            background: #000000;
+            color: #FFFFFF;
+            padding: 40px 0;
+            text-align: center;
+        }
+        
+        .footer-links {
+            margin-bottom: 20px;
+        }
+        
+        .footer-links a {
+            color: #FFD700;
+            text-decoration: none;
+            margin: 0 15px;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: #FFFFFF;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 50px;
+            color: #000000;
+        }
+        
+        .section-title-white {
+            color: #FFFFFF;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .price-value {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-coins me-2"></i>
+                پلتفرم طلای ایرانی
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#"><i class="fas fa-home me-1"></i>خانه</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="fas fa-shopping-cart me-1"></i>خرید طلا</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="fas fa-sell me-1"></i>فروش طلا</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="fas fa-exchange-alt me-1"></i>مبادله</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="fas fa-headset me-1"></i>پشتیبانی</a>
+                    </li>
+                </ul>
+                
+                <div class="d-flex">
+                    <a href="#" class="btn btn-outline-light me-2">ورود</a>
+                    <a href="#" class="btn btn-gold">ثبت نام</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <h1 class="hero-title">پلتفرم طلای ایرانی</h1>
+                    <p class="hero-subtitle">خرید، فروش و مبادله طلا با بهترین قیمت‌ها و بالاترین امنیت</p>
+                    <div class="mt-4">
+                        <a href="#prices" class="btn btn-gold me-3">مشاهده قیمت‌ها</a>
+                        <a href="#" class="btn btn-outline-dark">شروع معامله</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Price Section -->
+    <section id="prices" class="price-section">
+        <div class="container">
+            <h2 class="section-title">قیمت لحظه‌ای طلا</h2>
+            <div class="row">
+                <div class="col-lg-3 col-md-6">
+                    <div class="price-card">
+                        <div class="price-icon">
+                            <i class="fas fa-coins"></i>
+                        </div>
+                        <h3 class="price-title">سکه طلا</h3>
+                        <div class="price-value" id="coin-price">۱۵,۲۰۰,۰۰۰</div>
+                        <div class="price-unit">تومان</div>
+                        <div class="price-change price-up">
+                            <i class="fas fa-arrow-up"></i> +۲.۵%
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="price-card">
+                        <div class="price-icon">
+                            <i class="fas fa-cube"></i>
+                        </div>
+                        <h3 class="price-title">شمش طلا</h3>
+                        <div class="price-value" id="bar-price">۷,۸۵۰,۰۰۰</div>
+                        <div class="price-unit">تومان / مثقال</div>
+                        <div class="price-change price-up">
+                            <i class="fas fa-arrow-up"></i> +۱.۸%
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="price-card">
+                        <div class="price-icon">
+                            <i class="fas fa-gem"></i>
+                        </div>
+                        <h3 class="price-title">زیورآلات</h3>
+                        <div class="price-value" id="jewelry-price">۸,۲۰۰,۰۰۰</div>
+                        <div class="price-unit">تومان / مثقال</div>
+                        <div class="price-change price-down">
+                            <i class="fas fa-arrow-down"></i> -۰.۵%
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="price-card">
+                        <div class="price-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <h3 class="price-title">طلای جهانی</h3>
+                        <div class="price-value" id="global-price">۲,۰۳۵</div>
+                        <div class="price-unit">دلار / اونس</div>
+                        <div class="price-change price-up">
+                            <i class="fas fa-arrow-up"></i> +۳.۲%
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="container">
+            <h2 class="section-title section-title-white">چرا پلتفرم طلای ایرانی؟</h2>
+            <div class="row">
+                <div class="col-lg-3 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3 class="feature-title">امنیت بالا</h3>
+                        <p>تمامی معاملات با بالاترین استانداردهای امنیتی انجام می‌شود</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3 class="feature-title">۲۴ ساعته</h3>
+                        <p>امکان خرید و فروش در تمامی ساعات شبانه‌روز</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3 class="feature-title">قیمت‌های رقابتی</h3>
+                        <p>بهترین قیمت‌های خرید و فروش در بازار</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h3 class="feature-title">پشتیبانی حرفه‌ای</h3>
+                        <p>تیم پشتیبانی مجرب در خدمت شما</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-links">
+                <a href="#">درباره ما</a>
+                <a href="#">تماس با ما</a>
+                <a href="#">قوانین و مقررات</a>
+                <a href="#">حریم خصوصی</a>
+                <a href="#">سوالات متداول</a>
+            </div>
+            <div class="social-links mb-3">
+                <a href="#" class="text-warning me-3"><i class="fab fa-telegram fa-2x"></i></a>
+                <a href="#" class="text-warning me-3"><i class="fab fa-instagram fa-2x"></i></a>
+                <a href="#" class="text-warning me-3"><i class="fab fa-whatsapp fa-2x"></i></a>
+            </div>
+            <p>&copy; ۱۴۰۳ پلتفرم طلای ایرانی. تمامی حقوق محفوظ است.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Price update simulation
+        function updatePrices() {
+            const prices = {
+                'coin-price': { base: 15200000, element: document.getElementById('coin-price') },
+                'bar-price': { base: 7850000, element: document.getElementById('bar-price') },
+                'jewelry-price': { base: 8200000, element: document.getElementById('jewelry-price') },
+                'global-price': { base: 2035, element: document.getElementById('global-price') }
+            };
+            
+            Object.values(prices).forEach(price => {
+                if (price.element) {
+                    const variation = (Math.random() - 0.5) * 0.02; // ±1% variation
+                    const newPrice = Math.round(price.base * (1 + variation));
+                    
+                    if (price.element.id === 'global-price') {
+                        price.element.textContent = newPrice.toLocaleString('en-US');
+                    } else {
+                        price.element.textContent = newPrice.toLocaleString('fa-IR');
+                    }
+                }
+            });
+        }
+        
+        // Update prices every 5 seconds
+        setInterval(updatePrices, 5000);
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all cards for animation
+        document.querySelectorAll('.price-card, .feature-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9696b47d321cb0d2',t:'MTc1NDIzMzQ0MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
